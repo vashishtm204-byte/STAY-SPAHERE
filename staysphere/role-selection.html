@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StaySphere | Choose Role</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: 'Poppins', sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eee7ff 0%,
+                    #f7e5ff 45%,
+                    #ffe7f5 100%
+                );
+
+            color: #17152f;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           DECORATIVE BACKGROUND
+        ========================= */
+
+        .blob {
+
+            position: fixed;
+
+            border-radius: 50%;
+
+            filter: blur(70px);
+
+            opacity: 0.45;
+
+            pointer-events: none;
+
+            z-index: 0;
+        }
+
+
+        .blob-one {
+
+            width: 300px;
+            height: 300px;
+
+            background: #c9b7ff;
+
+            top: -100px;
+            left: -80px;
+        }
+
+
+        .blob-two {
+
+            width: 350px;
+            height: 350px;
+
+            background: #f6b8e5;
+
+            bottom: -150px;
+            right: -100px;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            position: relative;
+
+            z-index: 5;
+
+            height: 85px;
+
+            padding: 0 6%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .brand-icon {
+
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #6337ff;
+
+            color: white;
+
+            border-radius: 14px;
+
+            font-size: 22px;
+
+            box-shadow:
+                0 8px 20px rgba(99,55,255,0.25);
+        }
+
+
+        .brand-name {
+
+            font-size: 24px;
+
+            font-weight: 800;
+
+            color: #191632;
+        }
+
+
+        .brand-sub {
+
+            display: block;
+
+            font-size: 11px;
+
+            font-weight: 400;
+
+            color: #8d8798;
+
+            margin-top: -2px;
+        }
+
+
+        .top-badge {
+
+            padding: 9px 17px;
+
+            border-radius: 30px;
+
+            background: rgba(255,255,255,0.65);
+
+            border: 1px solid rgba(255,255,255,0.8);
+
+            color: #6b55b8;
+
+            font-size: 12px;
+
+            font-weight: 500;
+
+            box-shadow:
+                0 8px 25px rgba(100,70,150,0.08);
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+
+            position: relative;
+
+            z-index: 2;
+
+            min-height: calc(100vh - 85px);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 30px 20px 60px;
+        }
+
+
+        .wrapper {
+
+            width: 100%;
+
+            max-width: 1050px;
+
+            text-align: center;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .welcome-icon {
+
+            width: 68px;
+            height: 68px;
+
+            margin: 0 auto 18px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #ffffff;
+
+            color: #6337ff;
+
+            border-radius: 22px;
+
+            font-size: 30px;
+
+            box-shadow:
+                0 12px 35px rgba(90,60,150,0.13);
+        }
+
+
+        .small-heading {
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            color: #765ec2;
+
+            margin-bottom: 10px;
+        }
+
+
+        h1 {
+
+            font-size: 43px;
+
+            line-height: 1.15;
+
+            font-weight: 700;
+
+            color: #18152e;
+
+            margin-bottom: 12px;
+        }
+
+
+        h1 span {
+
+            color: #6337ff;
+        }
+
+
+        .subtitle {
+
+            color: #777181;
+
+            font-size: 15px;
+
+            margin-bottom: 38px;
+        }
+
+
+        /* =========================
+           ROLE CARDS
+        ========================= */
+
+        .cards {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 25px;
+        }
+
+
+        .card {
+
+            position: relative;
+
+            width: 410px;
+
+            min-height: 330px;
+
+            padding: 34px;
+
+            text-align: left;
+
+            background:
+                rgba(255,255,255,0.78);
+
+            border: 1px solid
+                rgba(255,255,255,0.95);
+
+            border-radius: 28px;
+
+            box-shadow:
+                0 20px 55px
+                rgba(76,55,120,0.12);
+
+            backdrop-filter: blur(15px);
+
+            transition: 0.35s ease;
+
+            overflow: hidden;
+        }
+
+
+        .card::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            border-radius: 50%;
+
+            background: #eee7ff;
+
+            top: -80px;
+            right: -60px;
+
+            z-index: -1;
+        }
+
+
+        .card:hover {
+
+            transform: translateY(-9px);
+
+            box-shadow:
+                0 28px 65px
+                rgba(76,55,120,0.19);
+        }
+
+
+        /* =========================
+           CARD ICON
+        ========================= */
+
+        .card-icon {
+
+            width: 65px;
+            height: 65px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 19px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eee8ff,
+                    #f9e9ff
+                );
+
+            color: #6337ff;
+
+            font-size: 28px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .landlord .card-icon {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffe9f5,
+                    #f0e7ff
+                );
+
+            color: #7544d9;
+        }
+
+
+        .card h2 {
+
+            font-size: 25px;
+
+            color: #211d35;
+
+            margin-bottom: 9px;
+        }
+
+
+        .card-description {
+
+            color: #817b8c;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            min-height: 48px;
+
+            margin-bottom: 22px;
+        }
+
+
+        /* =========================
+           FEATURES
+        ========================= */
+
+        .features {
+
+            display: flex;
+
+            gap: 8px;
+
+            margin-bottom: 23px;
+        }
+
+
+        .feature {
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            background: #f6f3fb;
+
+            color: #777181;
+
+            font-size: 10px;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .continue-btn {
+
+            width: 100%;
+
+            padding: 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            border-radius: 13px;
+
+            text-decoration: none;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6337ff,
+                    #7648ff
+                );
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            box-shadow:
+                0 10px 25px
+                rgba(99,55,255,0.25);
+
+            transition: 0.3s;
+        }
+
+
+        .continue-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 15px 30px
+                rgba(99,55,255,0.35);
+        }
+
+
+        .landlord .continue-btn {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7544d9,
+                    #9360e8
+                );
+        }
+
+
+        /* =========================
+           BOTTOM
+        ========================= */
+
+        .bottom-note {
+
+            margin-top: 28px;
+
+            color: #96909e;
+
+            font-size: 11px;
+        }
+
+
+        .bottom-note i {
+
+            color: #6337ff;
+
+            margin-right: 5px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .cards {
+
+                flex-direction: column;
+
+                align-items: center;
+            }
+
+
+            .card {
+
+                width: 100%;
+
+                max-width: 430px;
+            }
+
+
+            h1 {
+
+                font-size: 36px;
+            }
+
+
+            .top-badge {
+
+                display: none;
+            }
+        }
+
+
+        @media (max-width: 500px) {
+
+            .navbar {
+
+                padding: 0 20px;
+            }
+
+
+            .brand-name {
+
+                font-size: 21px;
+            }
+
+
+            .main {
+
+                padding-top: 20px;
+            }
+
+
+            .card {
+
+                padding: 26px;
+
+                min-height: auto;
+            }
+
+
+            h1 {
+
+                font-size: 31px;
+            }
+
+
+            .subtitle {
+
+                font-size: 13px;
+            }
+
+
+            .features {
+
+                flex-wrap: wrap;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- BACKGROUND BLOBS -->
+
+    <div class="blob blob-one"></div>
+
+    <div class="blob blob-two"></div>
+
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="navbar">
+
+
+        <div class="brand">
+
+            <div class="brand-icon">
+
+                <i class="fa-solid fa-house"></i>
+
+            </div>
+
+
+            <div>
+
+                <div class="brand-name">
+                    StaySphere
+                </div>
+
+                <span class="brand-sub">
+                    Smart PG Living
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="top-badge">
+
+            <i class="fa-solid fa-sparkles"></i>
+
+            Find • Stay • Belong
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         MAIN
+    ========================= -->
+
+    <main class="main">
+
+
+        <div class="wrapper">
+
+
+            <div class="welcome-icon">
+
+                <i class="fa-solid fa-house-user"></i>
+
+            </div>
+
+
+            <div class="small-heading">
+
+                WELCOME TO STAYSPHERE
+
+            </div>
+
+
+            <h1>
+
+                How would you like to
+                <span>continue?</span>
+
+            </h1>
+
+
+            <p class="subtitle">
+
+                Choose your role to get a personalized StaySphere experience.
+
+            </p>
+
+
+
+            <!-- =========================
+                 CARDS
+            ========================= -->
+
+            <div class="cards">
+
+
+                <!-- STUDENT CARD -->
+
+                <div class="card">
+
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                    </div>
+
+
+                    <h2>
+                        I'm a Student
+                    </h2>
+
+
+                    <p class="card-description">
+
+                        Find safe, comfortable and affordable
+                        PGs near your college and make your
+                        stay feel like home.
+
+                    </p>
+
+
+                    <div class="features">
+
+                        <span class="feature">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Near College
+                        </span>
+
+                        <span class="feature">
+                            <i class="fa-solid fa-shield"></i>
+                            Verified PGs
+                        </span>
+
+                        <span class="feature">
+                            <i class="fa-solid fa-star"></i>
+                            Rated Stays
+                        </span>
+
+                    </div>
+
+
+  <a href="student-home.html" class="continue-btn">
+    Continue as Student
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
+                </div>
+
+
+
+                <!-- LANDLORD CARD -->
+
+                <div class="card landlord">
+
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-building"></i>
+
+                    </div>
+
+
+                    <h2>
+                        I'm a Landlord
+                    </h2>
+
+
+                    <p class="card-description">
+
+                        Manage your PG, add rooms, connect
+                        with students and make your property
+                        easier to manage.
+
+                    </p>
+
+
+                    <div class="features">
+
+                        <span class="feature">
+                            <i class="fa-solid fa-house"></i>
+                            Manage PG
+                        </span>
+
+                        <span class="feature">
+                            <i class="fa-solid fa-bed"></i>
+                            Manage Rooms
+                        </span>
+
+                        <span class="feature">
+                            <i class="fa-solid fa-users"></i>
+                            Students
+                        </span>
+
+                    </div>
+
+
+                    <a
+                        href="landlord-login.html"
+                        class="continue-btn">
+
+                        Continue as Landlord
+                        <a href="https://github.com/YOUR_USERNAME/staysphere"
+   class="explore-btn"
+   target="_blank">
+
+    Open GitHub
+    <i class="fa-brands fa-github"></i>
+
+</a>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="bottom-note">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Your information is safe with StaySphere
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+</body>
+
+</html>

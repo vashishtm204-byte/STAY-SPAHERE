@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PG Management | Smart Living</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f6f3ff;
+            color: #17132a;
+            overflow: hidden;
+        }
+
+
+        /* =====================================
+           MAIN
+        ===================================== */
+
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 75% 20%,
+                    rgba(125, 88, 255, .18),
+                    transparent 32%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #f8f6ff,
+                    #eee9ff
+                );
+        }
+
+
+        /* =====================================
+           DECORATIVE CIRCLES
+        ===================================== */
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .circle-one {
+            width: 450px;
+            height: 450px;
+
+            right: -180px;
+            top: -160px;
+
+            background: rgba(112, 68, 255, .09);
+        }
+
+        .circle-two {
+            width: 280px;
+            height: 280px;
+
+            left: -150px;
+            bottom: -120px;
+
+            background: rgba(168, 140, 255, .12);
+        }
+
+
+        /* =====================================
+           NAVBAR
+        ===================================== */
+
+        .navbar {
+            height: 90px;
+
+            padding: 0 7%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            position: relative;
+            z-index: 5;
+        }
+
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 15px;
+
+            background: #7044ff;
+
+            color: white;
+
+            font-size: 20px;
+
+            box-shadow:
+                0 12px 25px rgba(112, 68, 255, .25);
+        }
+
+
+        .logo-text h2 {
+            font-size: 20px;
+            font-weight: 800;
+
+            letter-spacing: -.5px;
+        }
+
+
+        .logo-text span {
+            display: block;
+
+            font-size: 8px;
+
+            letter-spacing: 1.7px;
+
+            color: #8c849f;
+        }
+
+
+        .nav-pill {
+            padding: 9px 16px;
+
+            border-radius: 50px;
+
+            background: white;
+
+            border: 1px solid #e4def5;
+
+            color: #6f687f;
+
+            font-size: 9px;
+
+            box-shadow:
+                0 8px 25px rgba(60, 40, 100, .06);
+        }
+
+
+        .nav-pill i {
+            color: #7044ff;
+            margin-right: 6px;
+        }
+
+
+        /* =====================================
+           CONTENT
+        ===================================== */
+
+        .content {
+            width: 86%;
+            max-width: 1180px;
+
+            min-height: calc(100vh - 90px);
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            align-items: center;
+
+            gap: 60px;
+
+            position: relative;
+            z-index: 3;
+        }
+
+
+        /* =====================================
+           LEFT
+        ===================================== */
+
+        .left {
+            padding-bottom: 35px;
+        }
+
+
+        .small-tag {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 8px 13px;
+
+            background: rgba(112, 68, 255, .08);
+
+            border: 1px solid rgba(112, 68, 255, .13);
+
+            border-radius: 50px;
+
+            color: #7551c8;
+
+            font-size: 8px;
+
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+        }
+
+
+        .small-tag i {
+            font-size: 9px;
+        }
+
+
+        /* =====================================
+           HEADING
+        ===================================== */
+
+        .left h1 {
+            margin-top: 22px;
+
+            font-size: clamp(48px, 5vw, 72px);
+
+            line-height: 1.02;
+
+            letter-spacing: -3.5px;
+
+            font-weight: 800;
+
+            max-width: 620px;
+        }
+
+
+        .left h1 span {
+            color: #7044ff;
+        }
+
+
+        .subtitle {
+            max-width: 540px;
+
+            margin-top: 20px;
+
+            color: #777083;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================
+           BUTTON
+        ===================================== */
+
+        .explore-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-top: 28px;
+
+            padding: 14px 21px;
+
+            border-radius: 13px;
+
+            background: #7044ff;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 15px 30px rgba(112, 68, 255, .25);
+
+            transition: .3s ease;
+        }
+
+
+        .explore-btn:hover {
+
+            transform: translateY(-4px);
+
+            background: #5f35e8;
+
+            box-shadow:
+                0 18px 35px rgba(112, 68, 255, .35);
+        }
+
+
+        .explore-btn i {
+            transition: .3s;
+        }
+
+
+        .explore-btn:hover i {
+            transform: translateX(5px);
+        }
+
+
+        /* =====================================
+           MINI STATS
+        ===================================== */
+
+        .stats {
+            display: flex;
+
+            align-items: center;
+
+            gap: 28px;
+
+            margin-top: 30px;
+        }
+
+
+        .stat {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+        }
+
+
+        .stat-icon {
+
+            width: 32px;
+            height: 32px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: white;
+
+            color: #7044ff;
+
+            font-size: 12px;
+
+            box-shadow:
+                0 7px 20px rgba(50, 35, 90, .07);
+        }
+
+
+        .stat strong {
+            display: block;
+
+            font-size: 11px;
+        }
+
+
+        .stat span {
+            display: block;
+
+            color: #9991a4;
+
+            font-size: 7px;
+
+            margin-top: 1px;
+        }
+
+
+        /* =====================================
+           RIGHT IMAGE AREA
+        ===================================== */
+
+        .visual {
+            position: relative;
+
+            height: 550px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .image-frame {
+
+            width: 440px;
+            height: 475px;
+
+            position: relative;
+
+            border-radius: 35px;
+
+            overflow: hidden;
+
+            background: white;
+
+            padding: 8px;
+
+            box-shadow:
+                0 30px 70px rgba(55, 35, 90, .18);
+
+            transform: rotate(2deg);
+
+            transition: .4s ease;
+        }
+
+
+        .image-frame:hover {
+            transform: rotate(0deg) translateY(-5px);
+        }
+
+
+        .image-frame img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 28px;
+        }
+
+
+        /* =====================================
+           IMAGE OVERLAY
+        ===================================== */
+
+        .image-overlay {
+
+            position: absolute;
+
+            inset: 8px;
+
+            border-radius: 28px;
+
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(20, 13, 38, .65),
+                    transparent 50%
+                );
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================
+           IMAGE LABEL
+        ===================================== */
+
+        .image-title {
+
+            position: absolute;
+
+            left: 28px;
+            bottom: 28px;
+
+            color: white;
+        }
+
+
+        .image-title small {
+
+            font-size: 8px;
+
+            letter-spacing: 1.5px;
+
+            color: rgba(255,255,255,.7);
+        }
+
+
+        .image-title h2 {
+
+            margin-top: 3px;
+
+            font-size: 21px;
+        }
+
+
+        /* =====================================
+           FLOATING CARD 1
+        ===================================== */
+
+        .floating-card {
+
+            position: absolute;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 12px 15px;
+
+            background: rgba(255,255,255,.88);
+
+            backdrop-filter: blur(15px);
+
+            border: 1px solid white;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 15px 35px rgba(40, 25, 80, .13);
+        }
+
+
+        .floating-card i {
+
+            width: 32px;
+            height: 32px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #eee9ff;
+
+            color: #7044ff;
+
+            font-size: 12px;
+        }
+
+
+        .floating-card strong {
+
+            display: block;
+
+            font-size: 9px;
+        }
+
+
+        .floating-card span {
+
+            display: block;
+
+            margin-top: 2px;
+
+            font-size: 7px;
+
+            color: #9991a4;
+        }
+
+
+        .card-room {
+
+            top: 105px;
+
+            left: 5px;
+        }
+
+
+        .card-safe {
+
+            right: -10px;
+
+            bottom: 110px;
+        }
+
+
+        /* =====================================
+           FLOATING SMALL ICONS
+        ===================================== */
+
+        .floating-icon {
+
+            position: absolute;
+
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            background: white;
+
+            color: #7044ff;
+
+            box-shadow:
+                0 12px 30px rgba(45, 30, 80, .12);
+
+            font-size: 14px;
+        }
+
+
+        .icon-one {
+
+            top: 40px;
+
+            right: 70px;
+
+            transform: rotate(8deg);
+        }
+
+
+        .icon-two {
+
+            bottom: 65px;
+
+            left: 55px;
+
+            transform: rotate(-8deg);
+        }
+
+
+        /* =====================================
+           BOTTOM TEXT
+        ===================================== */
+
+        .bottom-text {
+
+            position: absolute;
+
+            bottom: 18px;
+
+            left: 7%;
+
+            color: #a59daf;
+
+            font-size: 7px;
+
+            letter-spacing: 1.5px;
+        }
+
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 950px) {
+
+            body {
+                overflow: auto;
+            }
+
+            .content {
+
+                grid-template-columns: 1fr;
+
+                gap: 20px;
+
+                padding-top: 30px;
+
+                padding-bottom: 60px;
+            }
+
+            .visual {
+                height: 500px;
+            }
+
+            .left {
+                padding-bottom: 0;
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .navbar {
+                padding: 20px;
+            }
+
+            .nav-pill {
+                display: none;
+            }
+
+            .content {
+                width: 90%;
+            }
+
+            .left h1 {
+
+                font-size: 43px;
+
+                letter-spacing: -2px;
+            }
+
+            .subtitle {
+                font-size: 11px;
+            }
+
+            .stats {
+                gap: 15px;
+            }
+
+            .visual {
+                height: 420px;
+            }
+
+            .image-frame {
+
+                width: 310px;
+
+                height: 360px;
+            }
+
+            .card-room {
+                left: -5px;
+                top: 60px;
+            }
+
+            .card-safe {
+                right: -5px;
+                bottom: 60px;
+            }
+
+            .floating-icon {
+                display: none;
+            }
+
+            .bottom-text {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="hero">
+
+
+        <!-- DECORATION -->
+
+        <div class="circle circle-one"></div>
+
+        <div class="circle circle-two"></div>
+
+
+        <!-- ================= NAVBAR ================= -->
+
+        <nav class="navbar">
+
+
+            <div class="logo">
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-house"></i>
+
+                </div>
+
+
+                <div class="logo-text">
+
+                    <h2>PG MANAGEMENT</h2>
+
+                    <span>
+                        SMART PG MANAGEMENT SYSTEM
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="nav-pill">
+
+                <i class="fa-solid fa-sparkles"></i>
+
+                Smart • Simple • Connected
+
+            </div>
+
+
+        </nav>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="content">
+
+
+            <!-- ================= LEFT ================= -->
+
+            <div class="left">
+
+
+                <div class="small-tag">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    WELCOME TO SMART PG MANAGEMENT
+
+                </div>
+
+
+                <h1>
+
+                    Your PG.
+
+                    <span>
+                        Your Space.
+                    </span>
+
+                    Your Community.
+
+                </h1>
+
+
+                <p class="subtitle">
+
+                    A smarter way to find, manage and experience
+                    PG living. Everything you need — rooms,
+                    residents, rent and complaints — in one place.
+
+                </p>
+
+
+                <!-- BUTTON -->
+
+                <a href="role-selection.html"
+                   class="explore-btn">
+
+                    Explore PG Management
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+
+                <!-- STATS -->
+
+                <div class="stats">
+
+
+                    <div class="stat">
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-bed"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Smart Rooms
+                            </strong>
+
+                            <span>
+                                Easy room management
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Safe Living
+                            </strong>
+
+                            <span>
+                                Verified & organized
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-comments"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Easy Support
+                            </strong>
+
+                            <span>
+                                Quick complaints
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ================= RIGHT VISUAL ================= -->
+
+            <div class="visual">
+
+
+                <!-- MAIN IMAGE -->
+
+                <div class="image-frame">
+
+                    <img
+                        src="images/pg-home.jpg"
+                        alt="Beautiful PG Home">
+
+                    <div class="image-overlay"></div>
+
+
+                    <div class="image-title">
+
+                        <small>
+                            WELCOME HOME
+                        </small>
+
+                        <h2>
+                            Comfortable Living
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ROOM CARD -->
+
+                <div class="floating-card card-room">
+
+                    <i class="fa-solid fa-bed"></i>
+
+                    <div>
+
+                        <strong>
+                            Comfortable Rooms
+                        </strong>
+
+                        <span>
+                            Find your perfect space
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SAFETY CARD -->
+
+                <div class="floating-card card-safe">
+
+                    <i class="fa-solid fa-shield-heart"></i>
+
+                    <div>
+
+                        <strong>
+                            Safe & Organized
+                        </strong>
+
+                        <span>
+                            Everything under control
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SMALL ICONS -->
+
+                <div class="floating-icon icon-one">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                </div>
+
+
+                <div class="floating-icon icon-two">
+
+                    <i class="fa-solid fa-house-user"></i>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- BOTTOM -->
+
+        <div class="bottom-text">
+
+            ROOMS &nbsp; • &nbsp;
+            RESIDENTS &nbsp; • &nbsp;
+            RENT &nbsp; • &nbsp;
+            COMPLAINTS &nbsp; • &nbsp;
+            NOTICES
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>

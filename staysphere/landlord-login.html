@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>StaySphere | Landlord</title>
+
+    <link rel="stylesheet" href="landlord.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+    <div class="page">
+
+        <!-- LEFT SIDE -->
+
+        <div class="left-section">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-house"></i>
+                </div>
+
+                <div>
+                    <h2>StaySphere</h2>
+                    <span>Smart PG Management</span>
+                </div>
+
+            </div>
+
+
+            <div class="hero">
+
+                <div class="tag">
+                    <i class="fa-solid fa-sparkles"></i>
+                    LANDLORD SPACE
+                </div>
+
+                <h1>
+                    Manage Your PG.
+                    <span>Grow Your Business.</span>
+                </h1>
+
+                <p>
+                    Manage rooms, residents, rent and complaints
+                    from one smart place.
+                </p>
+
+
+                <!-- PROPERTY IMAGE -->
+
+                <div class="property-card">
+
+                    <!-- CHANGE IMAGE NAME HERE -->
+<img
+    src="images/landlorad.jpg"
+    alt="StaySphere PG"
+    class="pg-home-image"
+>
+                    <div class="image-overlay"></div>
+
+
+                    <div class="property-info">
+
+                        <h3>
+                            <i class="fa-solid fa-house"></i>
+                            StaySphere Premium PG
+                        </h3>
+
+                        <p>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Near College Road
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-card occupancy">
+
+                        <i class="fa-solid fa-chart-pie"></i>
+
+                        <div>
+                            <strong>75%</strong>
+                            <small>Occupancy</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card collection">
+
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                        <div>
+                            <strong>₹1.6L</strong>
+                            <small>Monthly Collection</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURES -->
+
+            <div class="features">
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-bed"></i>
+                    </div>
+
+                    <div>
+                        <strong>Room Management</strong>
+                        <p>Manage rooms easily</p>
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div>
+                        <strong>Residents</strong>
+                        <p>Track your residents</p>
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+
+                    <div>
+                        <strong>Rent Tracking</strong>
+                        <p>Keep payments organized</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right-section">
+
+            <div class="login-box">
+
+                <div class="login-icon">
+
+                    <i class="fa-solid fa-building-user"></i>
+
+                </div>
+
+
+                <div class="small-title">
+                    LANDLORD LOGIN
+                </div>
+
+
+                <h1>
+                    Welcome <span>Back!</span>
+                </h1>
+
+                <p class="subtitle">
+                    Login to manage your PG
+                </p>
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label>Email Address</label>
+
+                    <div class="input-box">
+
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            placeholder="Enter your email"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            placeholder="Enter your password"
+                        >
+
+                        <i class="fa-regular fa-eye"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="options">
+
+                    <label>
+                        <input type="checkbox">
+                        Remember me
+                    </label>
+
+                    <a href="#">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <button class="login-btn" id="landlordLoginBtn" type="button">
+    <i class="fa-solid fa-right-to-bracket"></i>
+    LOGIN AS LANDLORD
+</button>
+
+
+                <div class="divider">
+                    <span>or</span>
+                </div>
+
+
+                <button class="google-btn">
+
+                    <i class="fa-brands fa-google"></i>
+
+                    Continue with Google
+
+                </button>
+
+
+                <p class="bottom-text">
+
+                    New landlord?
+
+                    <a href="#">
+                        Register your PG
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const loginBtn = document.getElementById("landlordLoginBtn");
+
+    loginBtn.addEventListener("click", function () {
+
+        const emailInput = document.querySelector('input[type="email"]');
+        const passwordInput = document.querySelector('input[type="password"]');
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if (email === "" || password === "") {
+            alert("Please enter email and password.");
+            return;
+        }
+
+        // Login successful
+        window.location.href = "landlord-dashboard.html";
+    });
+
+});
+</script>
+
+</html>

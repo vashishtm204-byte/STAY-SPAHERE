@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rent Management | StaySphere</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f6f2ff;
+            padding: 40px;
+        }
+
+        .page {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #5424a8;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            padding: 25px;
+            border-radius: 15px;
+            background: #f5efff;
+        }
+
+        .card h2 {
+            color: #5424a8;
+            margin-bottom: 8px;
+        }
+
+        .card span {
+            color: #777;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 20px;
+            background: #6731ed;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="page">
+
+        <h1>
+            💰 Rent Management
+        </h1>
+
+        <p>
+            Manage your PG rent and payment records.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>₹1,68,000</h2>
+                <span>Total Monthly Rent</span>
+            </div>
+
+            <div class="card">
+                <h2>₹1,42,000</h2>
+                <span>Collected</span>
+            </div>
+
+            <div class="card">
+                <h2>₹26,000</h2>
+                <span>Pending</span>
+            </div>
+
+        </div>
+
+        <a href="landlord-dashboard.html" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>
+

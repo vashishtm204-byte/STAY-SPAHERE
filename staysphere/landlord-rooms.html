@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rooms | StaySphere</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: #f7f5ff;
+            color: #241447;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 270px;
+            height: 100vh;
+            background: linear-gradient(180deg, #241344, #4d268b);
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 45px;
+            padding-left: 10px;
+        }
+
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 17px;
+            background: linear-gradient(135deg, #7c3cff, #9d5cff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 10px 25px rgba(124, 60, 255, .35);
+        }
+
+        .logo h2 {
+            font-size: 22px;
+        }
+
+        .logo small {
+            display: block;
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #d8c7ff;
+            margin-top: 2px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #bca6e9;
+            margin: 25px 15px 12px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 15px 18px;
+            margin: 7px 0;
+            color: #ddd2f5;
+            text-decoration: none;
+            border-radius: 15px;
+            transition: .3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: rgba(255,255,255,.14);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .menu a.active {
+            border-left: 4px solid #b889ff;
+        }
+
+        .menu i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 270px;
+            padding: 40px;
+        }
+
+        /* ================= TOP ================= */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .heading p {
+            color: #8b819e;
+            font-size: 14px;
+        }
+
+        .add-room {
+            border: none;
+            background: linear-gradient(135deg, #7135ef, #933eea);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(112,53,239,.25);
+            transition: .3s;
+        }
+
+        .add-room:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(112,53,239,.35);
+        }
+
+        /* ================= STATS ================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 8px 30px rgba(45, 25, 90, .07);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: #eee5ff;
+            color: #7135ef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stat-card h3 {
+            font-size: 23px;
+        }
+
+        .stat-card p {
+            font-size: 12px;
+            color: #91889e;
+        }
+
+        /* ================= ROOMS ================= */
+
+        .room-section {
+            background: white;
+            padding: 28px;
+            border-radius: 25px;
+            box-shadow: 0 8px 30px rgba(45,25,90,.07);
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-top h2 {
+            font-size: 21px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f7f4fc;
+            padding: 11px 15px;
+            border-radius: 12px;
+            width: 230px;
+        }
+
+        .search-box i {
+            color: #8e7aa8;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 100%;
+        }
+
+        /* ================= ROOM GRID ================= */
+
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .room-card {
+            border: 1px solid #eee8f8;
+            border-radius: 20px;
+            padding: 20px;
+            transition: .3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .room-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(62,35,110,.12);
+        }
+
+        .room-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .room-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #eee5ff, #f7eaff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7135ef;
+            font-size: 19px;
+        }
+
+        .status {
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .available {
+            background: #e8fff1;
+            color: #169447;
+        }
+
+        .occupied {
+            background: #fff0ef;
+            color: #e24c42;
+        }
+
+        .room-card h3 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .room-type {
+            color: #8c819d;
+            font-size: 12px;
+            margin-bottom: 17px;
+        }
+
+        .room-details {
+            display: flex;
+            justify-content: space-between;
+            padding: 13px 0;
+            border-top: 1px solid #f0ebf6;
+            border-bottom: 1px solid #f0ebf6;
+            margin-bottom: 15px;
+        }
+
+        .detail {
+            text-align: center;
+        }
+
+        .detail strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .detail span {
+            font-size: 10px;
+            color: #988da6;
+        }
+
+        .room-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            color: #7135ef;
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .price small {
+            color: #999;
+            font-weight: 400;
+            font-size: 10px;
+        }
+
+        .edit-btn {
+            border: none;
+            background: #f0eaff;
+            color: #7135ef;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* ================= MODAL ================= */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(27, 15, 55, .55);
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .modal-box {
+            background: white;
+            width: 430px;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.2);
+        }
+
+        .modal-box h2 {
+            margin-bottom: 22px;
+        }
+
+        .modal-box input,
+        .modal-box select {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #e3ddef;
+            border-radius: 11px;
+            outline: none;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .save-btn,
+        .cancel-btn {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 11px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .save-btn {
+            background: #7135ef;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #eee9f5;
+            color: #4d4160;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 1100px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .room-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 750px) {
+
+            .sidebar {
+                width: 75px;
+            }
+
+            .logo div,
+            .menu span,
+            .menu-title {
+                display: none;
+            }
+
+            .main {
+                margin-left: 75px;
+                padding: 20px;
+            }
+
+            .stats,
+            .room-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-house"></i>
+        </div>
+
+        <div>
+            <h2>StaySphere</h2>
+            <small>SMART PG MANAGEMENT</small>
+        </div>
+
+    </div>
+
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <div class="menu">
+
+        <a href="landlord-dashboard.html">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="my-pgs.html">
+            <i class="fa-solid fa-building"></i>
+            <span>My PGs</span>
+        </a>
+
+        <a href="landlord-rooms.html" class="active">
+            <i class="fa-solid fa-bed"></i>
+            <span>Rooms</span>
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-users"></i>
+            <span>Residents</span>
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-wallet"></i>
+            <span>Rent Management</span>
+        </a>
+
+    </div>
+
+
+    <p class="menu-title">MANAGEMENT</p>
+
+    <div class="menu">
+
+        <a href="#">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>Complaints</span>
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-bullhorn"></i>
+            <span>Notice Board</span>
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Reports</span>
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </a>
+
+        <a href="index.html">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+
+    <div class="topbar">
+
+        <div class="heading">
+
+            <h1>Room Management 🛏️</h1>
+
+            <p>
+                Manage rooms, availability and pricing easily.
+            </p>
+
+        </div>
+
+
+        <button class="add-room" onclick="openModal()">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add New Room
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-door-open"></i>
+            </div>
+
+            <div>
+                <h3>24</h3>
+                <p>Total Rooms</p>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div>
+                <h3>18</h3>
+                <p>Occupied</p>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-key"></i>
+            </div>
+
+            <div>
+                <h3>6</h3>
+                <p>Available</p>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+            </div>
+
+            <div>
+                <h3>₹1.6L</h3>
+                <p>Monthly Collection</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= ROOM SECTION ================= -->
+
+    <section class="room-section">
+
+        <div class="section-top">
+
+            <h2>All Rooms</h2>
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="roomSearch"
+                    placeholder="Search room..."
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <div class="room-grid" id="roomGrid">
+
+
+            <!-- ROOM 101 -->
+
+            <div class="room-card">
+
+                <div class="room-top">
+
+                    <div class="room-number">
+                        <i class="fa-solid fa-bed"></i>
+                    </div>
+
+                    <span class="status occupied">
+                        Occupied
+                    </span>
+
+                </div>
+
+                <h3>Room 101</h3>
+
+                <p class="room-type">
+                    Double Sharing • Premium
+                </p>
+
+                <div class="room-details">
+
+                    <div class="detail">
+                        <strong>2</strong>
+                        <span>Beds</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>2</strong>
+                        <span>Students</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>AC</strong>
+                        <span>Facility</span>
+                    </div>
+
+                </div>
+
+                <div class="room-bottom">
+
+                    <div class="price">
+                        ₹7,500
+                        <small>/month</small>
+                    </div>
+
+                    <button class="edit-btn"
+                        onclick="editRoom('101')">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ROOM 102 -->
+
+            <div class="room-card">
+
+                <div class="room-top">
+
+                    <div class="room-number">
+                        <i class="fa-solid fa-bed"></i>
+                    </div>
+
+                    <span class="status available">
+                        Available
+                    </span>
+
+                </div>
+
+                <h3>Room 102</h3>
+
+                <p class="room-type">
+                    Single Room • Premium
+                </p>
+
+                <div class="room-details">
+
+                    <div class="detail">
+                        <strong>1</strong>
+                        <span>Bed</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>1</strong>
+                        <span>Student</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>AC</strong>
+                        <span>Facility</span>
+                    </div>
+
+                </div>
+
+                <div class="room-bottom">
+
+                    <div class="price">
+                        ₹9,000
+                        <small>/month</small>
+                    </div>
+
+                    <button class="edit-btn"
+                        onclick="editRoom('102')">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ROOM 103 -->
+
+            <div class="room-card">
+
+                <div class="room-top">
+
+                    <div class="room-number">
+                        <i class="fa-solid fa-bed"></i>
+                    </div>
+
+                    <span class="status occupied">
+                        Occupied
+                    </span>
+
+                </div>
+
+                <h3>Room 103</h3>
+
+                <p class="room-type">
+                    Triple Sharing • Standard
+                </p>
+
+                <div class="room-details">
+
+                    <div class="detail">
+                        <strong>3</strong>
+                        <span>Beds</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>3</strong>
+                        <span>Students</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>WiFi</strong>
+                        <span>Facility</span>
+                    </div>
+
+                </div>
+
+                <div class="room-bottom">
+
+                    <div class="price">
+                        ₹5,500
+                        <small>/month</small>
+                    </div>
+
+                    <button class="edit-btn"
+                        onclick="editRoom('103')">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ROOM 104 -->
+
+            <div class="room-card">
+
+                <div class="room-top">
+
+                    <div class="room-number">
+                        <i class="fa-solid fa-bed"></i>
+                    </div>
+
+                    <span class="status available">
+                        Available
+                    </span>
+
+                </div>
+
+                <h3>Room 104</h3>
+
+                <p class="room-type">
+                    Double Sharing • Deluxe
+                </p>
+
+                <div class="room-details">
+
+                    <div class="detail">
+                        <strong>2</strong>
+                        <span>Beds</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>0</strong>
+                        <span>Students</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>AC</strong>
+                        <span>Facility</span>
+                    </div>
+
+                </div>
+
+                <div class="room-bottom">
+
+                    <div class="price">
+                        ₹8,000
+                        <small>/month</small>
+                    </div>
+
+                    <button class="edit-btn"
+                        onclick="editRoom('104')">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- ================= ADD ROOM MODAL ================= -->
+
+<div class="modal" id="roomModal">
+
+    <div class="modal-box">
+
+        <h2>Add New Room ✨</h2>
+
+        <input
+            type="text"
+            id="roomNumber"
+            placeholder="Room Number">
+
+        <select id="roomType">
+
+            <option value="">
+                Select Room Type
+            </option>
+
+            <option>
+                Single Sharing
+            </option>
+
+            <option>
+                Double Sharing
+            </option>
+
+            <option>
+                Triple Sharing
+            </option>
+
+        </select>
+
+        <input
+            type="number"
+            id="roomPrice"
+            placeholder="Monthly Rent">
+
+        <div class="modal-buttons">
+
+            <button
+                class="cancel-btn"
+                onclick="closeModal()">
+
+                Cancel
+
+            </button>
+
+            <button
+                class="save-btn"
+                onclick="saveRoom()">
+
+                Save Room
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    /* ================= MODAL ================= */
+
+    function openModal() {
+        document.getElementById("roomModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("roomModal").style.display = "none";
+    }
+
+
+    /* ================= ADD ROOM ================= */
+
+    function saveRoom() {
+
+        const number =
+            document.getElementById("roomNumber").value.trim();
+
+        const type =
+            document.getElementById("roomType").value;
+
+        const price =
+            document.getElementById("roomPrice").value;
+
+        if (number === "" || type === "" || price === "") {
+
+            alert("Please fill all room details.");
+
+            return;
+        }
+
+        const grid =
+            document.getElementById("roomGrid");
+
+        const card = document.createElement("div");
+
+        card.className = "room-card";
+
+        card.innerHTML = `
+
+            <div class="room-top">
+
+                <div class="room-number">
+                    <i class="fa-solid fa-bed"></i>
+                </div>
+
+                <span class="status available">
+                    Available
+                </span>
+
+            </div>
+
+            <h3>Room ${number}</h3>
+
+            <p class="room-type">
+                ${type}
+            </p>
+
+            <div class="room-details">
+
+                <div class="detail">
+                    <strong>1</strong>
+                    <span>Beds</span>
+                </div>
+
+                <div class="detail">
+                    <strong>0</strong>
+                    <span>Students</span>
+                </div>
+
+                <div class="detail">
+                    <strong>WiFi</strong>
+                    <span>Facility</span>
+                </div>
+
+            </div>
+
+            <div class="room-bottom">
+
+                <div class="price">
+                    ₹${Number(price).toLocaleString("en-IN")}
+                    <small>/month</small>
+                </div>
+
+                <button class="edit-btn"
+                    onclick="editRoom('${number}')">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                </button>
+
+            </div>
+
+        `;
+
+        grid.appendChild(card);
+
+        document.getElementById("roomNumber").value = "";
+        document.getElementById("roomType").value = "";
+        document.getElementById("roomPrice").value = "";
+
+        closeModal();
+
+        alert("Room added successfully! 🎉");
+    }
+
+
+    /* ================= EDIT ================= */
+
+    function editRoom(room) {
+
+        alert(
+            "Room " + room +
+            " selected for editing."
+        );
+
+    }
+
+
+    /* ================= SEARCH ================= */
+
+    document
+        .getElementById("roomSearch")
+        .addEventListener("input", function () {
+
+            const search =
+                this.value.toLowerCase();
+
+            const cards =
+                document.querySelectorAll(".room-card");
+
+            cards.forEach(function (card) {
+
+                const text =
+                    card.innerText.toLowerCase();
+
+                if (text.includes(search)) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+        });
+
+</script>
+
+
+</body>
+</html>

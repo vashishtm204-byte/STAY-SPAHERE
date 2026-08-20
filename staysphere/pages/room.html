@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StaySphere | Explore PGs</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: 'Poppins', sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f5f1ff 0%,
+                    #fff7fc 45%,
+                    #f8efff 100%
+                );
+
+            color: #201b3c;
+
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            height: 78px;
+
+            background: rgba(255,255,255,0.88);
+
+            backdrop-filter: blur(15px);
+
+            border-bottom:
+                1px solid #eee8f8;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            text-decoration: none;
+
+            color: #201b3c;
+        }
+
+
+        .logo-icon {
+
+            width: 44px;
+            height: 44px;
+
+            border-radius: 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6337ff,
+                    #a044df
+                );
+
+            color: white;
+
+            font-size: 21px;
+
+            box-shadow:
+                0 8px 20px rgba(99,55,255,0.22);
+        }
+
+
+        .logo-text {
+
+            font-size: 23px;
+
+            font-weight: 800;
+        }
+
+
+        .logo-text span {
+
+            color: #6337ff;
+        }
+
+
+        .nav-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+        }
+
+
+        .nav-link {
+
+            text-decoration: none;
+
+            color: #6d667d;
+
+            font-size: 13px;
+
+            font-weight: 500;
+
+            transition: 0.3s;
+        }
+
+
+        .nav-link:hover {
+
+            color: #6337ff;
+        }
+
+
+        .profile {
+
+            width: 40px;
+            height: 40px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e8ddff,
+                    #f8dff3
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #6337ff;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding: 55px 25px 30px;
+
+            text-align: center;
+        }
+
+
+        .hero-label {
+
+            color: #7047e8;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .hero h1 {
+
+            font-size: 43px;
+
+            line-height: 1.2;
+
+            margin-bottom: 12px;
+
+            font-weight: 800;
+        }
+
+
+        .hero h1 span {
+
+            color: #6337ff;
+        }
+
+
+        .hero p {
+
+            color: #81798e;
+
+            font-size: 14px;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================
+           SEARCH AREA
+        ========================= */
+
+        .search-panel {
+
+            max-width: 1050px;
+
+            margin: auto;
+
+            background: rgba(255,255,255,0.85);
+
+            border: 1px solid #eee7fa;
+
+            border-radius: 22px;
+
+            padding: 15px;
+
+            box-shadow:
+                0 15px 45px rgba(80,55,130,0.10);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .search-box {
+
+            flex: 1;
+
+            height: 52px;
+
+            border: 1px solid #e9e2f5;
+
+            border-radius: 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 0 16px;
+
+            background: white;
+        }
+
+
+        .search-box i {
+
+            color: #8b7cae;
+
+            margin-right: 10px;
+        }
+
+
+        .search-box input {
+
+            width: 100%;
+
+            border: none;
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            color: #333;
+        }
+
+
+        .search-box input::placeholder {
+
+            color: #aaa3b5;
+        }
+
+
+        .search-btn {
+
+            height: 52px;
+
+            padding: 0 28px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6337ff,
+                    #b13dcc
+                );
+
+            color: white;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 22px rgba(99,55,255,0.23);
+
+            transition: 0.3s;
+        }
+
+
+        .search-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 14px 28px rgba(99,55,255,0.30);
+        }
+
+
+        /* =========================
+           FILTERS
+        ========================= */
+
+        .filters {
+
+            max-width: 1050px;
+
+            margin: 15px auto 0;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .filter-btn {
+
+            background: white;
+
+            border: 1px solid #e8e0f5;
+
+            border-radius: 12px;
+
+            padding: 10px 18px;
+
+            color: #5f5870;
+
+            font-family: inherit;
+
+            font-size: 12px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .filter-btn:hover {
+
+            border-color: #9a7cff;
+
+            color: #6337ff;
+
+            transform: translateY(-2px);
+        }
+
+
+        .filter-btn.active {
+
+            background: #f0eaff;
+
+            border-color: #c9b9ff;
+
+            color: #6337ff;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================
+           PG SECTION
+        ========================= */
+
+        .pg-section {
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding: 35px 25px 70px;
+        }
+
+
+        .section-top {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 22px;
+        }
+
+
+        .section-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        .section-title h2 {
+
+            font-size: 25px;
+
+            font-weight: 700;
+        }
+
+
+        .section-title i {
+
+            color: #6337ff;
+
+            font-size: 19px;
+        }
+
+
+        .result-count {
+
+            color: #8a8297;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           PG GRID
+        ========================= */
+
+        .pg-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 25px;
+        }
+
+
+        /* =========================
+           PG CARD
+        ========================= */
+
+        .pg-card {
+
+            background: rgba(255,255,255,0.94);
+
+            border: 1px solid #eee8f6;
+
+            border-radius: 23px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 12px 35px rgba(80,55,130,0.09);
+
+            transition: 0.35s ease;
+        }
+
+
+        .pg-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 22px 50px rgba(80,55,130,0.16);
+        }
+
+
+        /* =========================
+           IMAGE
+        ========================= */
+
+        .pg-image {
+
+            height: 235px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background: #eee;
+        }
+
+
+        .pg-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: 0.5s ease;
+        }
+
+
+        .pg-card:hover .pg-image img {
+
+            transform: scale(1.06);
+        }
+
+
+        .verified {
+
+            position: absolute;
+
+            top: 14px;
+
+            left: 14px;
+
+            z-index: 2;
+
+            background: rgba(255,255,255,0.95);
+
+            color: #6337ff;
+
+            border-radius: 30px;
+
+            padding: 7px 12px;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,0.08);
+        }
+
+
+        .verified i {
+
+            margin-right: 4px;
+        }
+
+
+        .heart {
+
+            position: absolute;
+
+            top: 14px;
+
+            right: 14px;
+
+            z-index: 2;
+
+            width: 37px;
+            height: 37px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,0.92);
+
+            color: #756b81;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+
+        .heart:hover {
+
+            color: #ef5d93;
+
+            transform: scale(1.08);
+        }
+
+
+        /* =========================
+           CONTENT
+        ========================= */
+
+        .pg-content {
+
+            padding: 20px;
+        }
+
+
+        .pg-title-row {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            gap: 10px;
+        }
+
+
+        .pg-content h3 {
+
+            font-size: 20px;
+
+            line-height: 1.25;
+
+            color: #211d3a;
+
+            margin-bottom: 8px;
+        }
+
+
+        .rating {
+
+            flex-shrink: 0;
+
+            background: #fff4d9;
+
+            color: #a66d00;
+
+            padding: 6px 9px;
+
+            border-radius: 9px;
+
+            font-size: 11px;
+
+            font-weight: 600;
+        }
+
+
+        .location {
+
+            color: #6337ff;
+
+            font-size: 12px;
+
+            margin-bottom: 9px;
+        }
+
+
+        .location i {
+
+            margin-right: 4px;
+        }
+
+
+        .description {
+
+            color: #777080;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+            margin-bottom: 14px;
+        }
+
+
+        .amenities {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 6px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .amenity {
+
+            background: #f7f4fc;
+
+            color: #777080;
+
+            border-radius: 8px;
+
+            padding: 6px 8px;
+
+            font-size: 10px;
+        }
+
+
+        .pg-bottom {
+
+            border-top: 1px solid #f0ebf5;
+
+            padding-top: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 10px;
+        }
+
+
+        .price {
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            color: #211d3a;
+        }
+
+
+        .price small {
+
+            font-size: 10px;
+
+            color: #99919f;
+
+            font-weight: 400;
+        }
+
+
+        .view-btn {
+
+            text-decoration: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6337ff,
+                    #8749e8
+                );
+
+            color: white;
+
+            border-radius: 10px;
+
+            padding: 10px 14px;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+
+        .view-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 18px rgba(99,55,255,0.23);
+        }
+
+
+        /* =========================
+           EMPTY SEARCH
+        ========================= */
+
+        .no-result {
+
+            display: none;
+
+            text-align: center;
+
+            padding: 50px;
+
+            color: #8b8295;
+        }
+
+
+        .no-result i {
+
+            font-size: 35px;
+
+            color: #a88cff;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 950px) {
+
+            .pg-grid {
+
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+
+            .search-panel {
+
+                flex-direction: column;
+            }
+
+
+            .search-box {
+
+                width: 100%;
+            }
+
+
+            .search-btn {
+
+                width: 100%;
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            .navbar {
+
+                padding: 0 20px;
+            }
+
+
+            .nav-link {
+
+                display: none;
+            }
+
+
+            .hero {
+
+                padding-top: 35px;
+            }
+
+
+            .hero h1 {
+
+                font-size: 31px;
+            }
+
+
+            .pg-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .pg-section {
+
+                padding-left: 18px;
+
+                padding-right: 18px;
+            }
+
+
+            .hero {
+
+                padding-left: 18px;
+
+                padding-right: 18px;
+            }
+
+
+            .section-top {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 5px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="navbar">
+
+
+        <a href="#" class="logo">
+
+            <div class="logo-icon">
+
+                <i class="fa-solid fa-house"></i>
+
+            </div>
+
+
+            <div class="logo-text">
+
+                Stay<span>Sphere</span>
+
+            </div>
+
+        </a>
+
+
+        <div class="nav-right">
+
+            <a href="#" class="nav-link">
+                Explore
+            </a>
+
+            <a href="#" class="nav-link">
+                My Bookings
+            </a>
+
+            <a href="#" class="nav-link">
+                Help
+            </a>
+
+
+            <div class="profile">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero">
+
+
+        <div class="hero-label">
+            VERIFIED HOMES
+        </div>
+
+
+        <h1>
+            Find a place you'll
+            <span>love to stay.</span>
+        </h1>
+
+
+        <p>
+            Explore safe, comfortable and student-friendly PGs near your college.
+        </p>
+
+
+
+        <!-- SEARCH -->
+
+        <div class="search-panel">
+
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by PG name, location or facility..."
+                >
+
+            </div>
+
+
+            <button
+                class="search-btn"
+                onclick="searchPGs()">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Search
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- FILTERS -->
+
+        <div class="filters">
+
+            <button class="filter-btn active">
+                <i class="fa-solid fa-location-dot"></i>
+                Location
+            </button>
+
+            <button class="filter-btn">
+                <i class="fa-solid fa-wallet"></i>
+                Budget
+            </button>
+
+            <button class="filter-btn">
+                <i class="fa-solid fa-bed"></i>
+                Room Type
+            </button>
+
+            <button class="filter-btn">
+                <i class="fa-solid fa-bolt"></i>
+                Facilities
+            </button>
+
+            <button class="filter-btn">
+                <i class="fa-solid fa-arrow-down-wide-short"></i>
+                Sort By
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PG SECTION
+    ========================= -->
+
+    <section class="pg-section">
+
+
+        <div class="section-top">
+
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-house-chimney"></i>
+
+                <h2>
+                    Popular PGs
+                </h2>
+
+            </div>
+
+
+            <div class="result-count" id="resultCount">
+
+                6 PGs found
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- PG GRID -->
+
+        <div class="pg-grid" id="pgGrid">
+
+
+
+            <!-- =========================
+                 PG 1
+            ========================= -->
+
+            <div
+                class="pg-card"
+                data-search="comfortable stay pg college road safe student friendly furnished">
+
+
+                <div class="pg-image">
+
+                    <span class="verified">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Verified
+
+                    </span>
+
+
+                    <button class="heart">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <img
+                        src="../images/pg1.jpg"
+                        alt="Comfortable Stay PG">
+
+                </div>
+
+
+                <div class="pg-content">
+
+
+                    <div class="pg-title-row">
+
+                        <h3>
+                            Comfortable Stay PG
+                        </h3>
+
+
+                        <span class="rating">
+
+                            ⭐ 4.8
+
+                        </span>
+
+                    </div>
+
+
+                    <p class="location">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Near College Road
+
+                    </p>
+
+
+                    <p class="description">
+
+                        Safe, peaceful and fully furnished PG
+                        specially designed for students.
+
+                    </p>
+
+
+                    <div class="amenities">
+
+                        <span class="amenity">
+                            WiFi
+                        </span>
+
+                        <span class="amenity">
+                            Food
+                        </span>
+
+                        <span class="amenity">
+                            Security
+                        </span>
+
+                        <span class="amenity">
+                            Laundry
+                        </span>
+
+                    </div>
+
+
+                    <div class="pg-bottom">
+
+                        <div class="price">
+
+                            ₹7,500
+
+                            <small>
+                                / month
+                            </small>
+
+                        </div>
+
+
+                        <a
+                            href="room.details.html"
+                            class="view-btn">
+
+                            View Details
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 PG 2
+            ========================= -->
+
+            <div
+                class="pg-card"
+                data-search="student nest pg university road wifi food security laundry">
+
+
+                <div class="pg-image">
+
+                    <span class="verified">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Verified
+
+                    </span>
+
+
+                    <button class="heart">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <img
+                        src="../images/pg2.jpg"
+                        alt="Student Nest PG">
+
+                </div>
+
+
+                <div class="pg-content">
+
+
+                    <div class="pg-title-row">
+
+                        <h3>
+                            Student Nest PG
+                        </h3>
+
+
+                        <span class="rating">
+
+                            ⭐ 4.7
+
+                        </span>
+
+                    </div>
+
+
+                    <p class="location">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        University Road
+
+                    </p>
+
+
+                    <p class="description">
+
+                        Comfortable student stay with WiFi,
+                        food, security and laundry facilities.
+
+                    </p>
+
+
+                    <div class="amenities">
+
+                        <span class="amenity">
+                            WiFi
+                        </span>
+
+                        <span class="amenity">
+                            Food
+                        </span>
+
+                        <span class="amenity">
+                            Security
+                        </span>
+
+                        <span class="amenity">
+                            Laundry
+                        </span>
+
+                    </div>
+
+
+                    <div class="pg-bottom">
+
+                        <div class="price">
+
+                            ₹8,000
+
+                            <small>
+                                / month
+                            </small>
+
+                        </div>
+
+
+                        <a
+                            href="room.details.html"
+                            class="view-btn">
+
+                            View Details
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 PG 3
+            ========================= -->
+
+            <div
+                class="pg-card"
+                data-search="happy homes pg city centre ac wifi mess study area">
+
+
+                <div class="pg-image">
+
+                    <span class="verified">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Verified
+
+                    </span>
+
+
+                    <button class="heart">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <img
+                        src="../images/pg3.jpg"
+                        alt="Happy Homes PG">
+
+                </div>
+
+
+                <div class="pg-content">
+
+
+                    <div class="pg-title-row">
+
+                        <h3>
+                            Happy Homes PG
+                        </h3>
+
+
+                        <span class="rating">
+
+                            ⭐ 4.6
+
+                        </span>
+
+                    </div>
+
+
+                    <p class="location">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        City Centre
+
+                    </p>
+
+
+                    <p class="description">
+
+                        Modern rooms with AC, WiFi, mess
+                        facilities and a dedicated study area.
+
+                    </p>
+
+
+                    <div class="amenities">
+
+                        <span class="amenity">
+                            AC
+                        </span>
+
+                        <span class="amenity">
+                            WiFi
+                        </span>
+
+                        <span class="amenity">
+                            Mess
+                        </span>
+
+                        <span class="amenity">
+                            Study Area
+                        </span>
+
+                    </div>
+
+
+                    <div class="pg-bottom">
+
+                        <div class="price">
+
+                            ₹9,000
+
+                            <small>
+                                / month
+                            </small>
+
+                        </div>
+
+
+                        <a
+                            href="room.details.html"
+                            class="view-btn">
+
+                            View Details
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 PG 4
+            ========================= -->
+
+            <div
+                class="pg-card"
+                data-search="green valley pg market road peaceful parking">
+
+
+                <div class="pg-image">
+
+                    <span class="verified">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Verified
+
+                    </span>
+
+
+                    <button class="heart">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <img
+                        src="../images/pg4.jpg"
+                        alt="Green Valley PG">
+
+                </div>
+
+
+                <div class="pg-content">
+
+
+                    <div class="pg-title-row">
+
+                        <h3>
+                            Green Valley PG
+                        </h3>
+
+
+                        <span class="rating">
+                            ⭐ 4.5
+                        </span>
+
+                    </div>
+
+
+                    <p class="location">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Market Road
+
+                    </p>
+
+
+                    <p class="description">
+
+                        Peaceful PG with spacious rooms and
+                        convenient access to nearby facilities.
+
+                    </p>
+
+
+                    <div class="amenities">
+
+                        <span class="amenity">
+                            Parking
+                        </span>
+
+                        <span class="amenity">
+                            WiFi
+                        </span>
+
+                        <span class="amenity">
+                            CCTV
+                        </span>
+
+                    </div>
+
+
+                    <div class="pg-bottom">
+
+                        <div class="price">
+
+                            ₹7,800
+
+                            <small>
+                                / month
+                            </small>
+
+                        </div>
+
+
+                        <a
+                            href="room.details.html"
+                            class="view-btn">
+
+                            View Details
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 PG 5
+            ========================= -->
+
+            <div
+                class="pg-card"
+                data-search="urban nest pg college area furnished food wifi">
+
+
+                <div class="pg-image">
+
+                    <span class="verified">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Verified
+
+                    </span>
+
+
+                    <button class="heart">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <img
+                        src="../images/pg5.jpg"
+                        alt="Urban Nest PG">
+
+                </div>
+
+
+                <div class="pg-content">
+
+
+                    <div class="pg-title-row">
+
+                        <h3>
+                            Urban Nest PG
+                        </h3>
+
+
+                        <span class="rating">
+                            ⭐ 4.7
+                        </span>
+
+                    </div>
+
+
+                    <p class="location">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        College Area
+
+                    </p>
+
+
+                    <p class="description">
+
+                        Modern student-friendly rooms with
+                        great connectivity and daily essentials.
+
+                    </p>
+
+
+                    <div class="amenities">
+
+                        <span class="amenity">
+                            WiFi
+                        </span>
+
+                        <span class="amenity">
+                            Food
+                        </span>
+
+                        <span class="amenity">
+                            Furnished
+                        </span>
+
+                    </div>
+
+
+                    <div class="pg-bottom">
+
+                        <div class="price">
+
+                            ₹8,500
+
+                            <small>
+                                / month
+                            </small>
+
+                        </div>
+
+
+                        <a
+                            href="room.details.html"
+                            class="view-btn">
+
+                            View Details
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 PG 6
+            ========================= -->
+
+            <div
+                class="pg-card"
+                data-search="royal stay pg university area ac security food">
+
+
+                <div class="pg-image">
+
+                    <span class="verified">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Verified
+
+                    </span>
+
+
+                    <button class="heart">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <img
+                        src="../images/pg6.jpg"
+                        alt="Royal Stay PG">
+
+                </div>
+
+
+                <div class="pg-content">
+
+
+                    <div class="pg-title-row">
+
+                        <h3>
+                            Royal Stay PG
+                        </h3>
+
+
+                        <span class="rating">
+                            ⭐ 4.9
+                        </span>
+
+                    </div>
+
+
+                    <p class="location">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        University Area
+
+                    </p>
+
+
+                    <p class="description">
+
+                        Premium student accommodation with
+                        excellent facilities and comfortable rooms.
+
+                    </p>
+
+
+                    <div class="amenities">
+
+                        <span class="amenity">
+                            AC
+                        </span>
+
+                        <span class="amenity">
+                            Food
+                        </span>
+
+                        <span class="amenity">
+                            Security
+                        </span>
+
+                    </div>
+
+
+                    <div class="pg-bottom">
+
+                        <div class="price">
+
+                            ₹9,500
+
+                            <small>
+                                / month
+                            </small>
+
+                        </div>
+
+
+                        <a
+                            href="room.details.html"
+                            class="view-btn">
+
+                            View Details
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- NO RESULT -->
+
+        <div class="no-result" id="noResult">
+
+            <i class="fa-solid fa-house-circle-xmark"></i>
+
+            <h3>
+                No PG found
+            </h3>
+
+            <p>
+                Try searching with another name or location.
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        function searchPGs() {
+
+            const input =
+                document.getElementById("searchInput");
+
+            const search =
+                input.value.toLowerCase().trim();
+
+            const cards =
+                document.querySelectorAll(".pg-card");
+
+            let found = 0;
+
+
+            cards.forEach(card => {
+
+                const text =
+                    card.dataset.search.toLowerCase();
+
+
+                if (
+                    search === "" ||
+                    text.includes(search)
+                ) {
+
+                    card.style.display = "block";
+
+                    found++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+
+            document.getElementById("resultCount").innerText =
+                found + " PGs found";
+
+
+            if (found === 0) {
+
+                document.getElementById("noResult")
+                    .style.display = "block";
+
+            } else {
+
+                document.getElementById("noResult")
+                    .style.display = "none";
+
+            }
+
+        }
+
+
+        /* Search with Enter */
+
+        document
+            .getElementById("searchInput")
+            .addEventListener("keydown", function(event) {
+
+                if (event.key === "Enter") {
+
+                    searchPGs();
+
+                }
+
+            });
+
+
+
+        /* =========================
+           HEART BUTTON
+        ========================= */
+
+        document
+            .querySelectorAll(".heart")
+            .forEach(button => {
+
+                button.addEventListener("click", function() {
+
+                    const icon =
+                        this.querySelector("i");
+
+
+                    icon.classList.toggle("fa-regular");
+
+                    icon.classList.toggle("fa-solid");
+
+                });
+
+            });
+
+
+
+        /* =========================
+           FILTER BUTTON ACTIVE
+        ========================= */
+
+        document
+            .querySelectorAll(".filter-btn")
+            .forEach(button => {
+
+                button.addEventListener("click", function() {
+
+                    document
+                        .querySelectorAll(".filter-btn")
+                        .forEach(btn => {
+
+                            btn.classList.remove("active");
+
+                        });
+
+
+                    this.classList.add("active");
+
+                });
+
+            });
+
+    </script>
+
+
+</body>
+
+</html>
